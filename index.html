@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mood Music Room</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="ambient" id="ambient"></div>
+
+  <div class="container">
+    <header>
+      <div class="logo">
+        Mood Room
+        <span>EMOTION-DRIVEN MUSIC</span>
+      </div>
+      <div class="status-pill">
+        <div class="status-dot" id="statusDot"></div>
+        <span id="statusText">STANDBY</span>
+      </div>
+    </header>
+
+    <div class="main-grid">
+
+      <!-- Left: Webcam -->
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Live Camera</span>
+            <button class="cam-btn" id="camBtn" onclick="toggleCamera()">▶ START CAM</button>
+          </div>
+          <div class="webcam-wrap">
+            <video id="webcam" autoplay muted playsinline></video>
+            <div class="scan-line" id="scanLine"></div>
+            <div class="webcam-overlay" id="webcamOverlay">
+              <div class="face-frame"></div>
+              <div class="webcam-hint" id="webcamHint">CLICK START CAM</div>
+            </div>
+          </div>
+
+          <div class="mood-display">
+            <div class="mood-label detecting" id="moodLabel">AWAITING FACE<span class="detecting-dot">_</span></div>
+            <div class="mood-sub" id="moodSub">Point your camera at your face or select mood manually below</div>
+          </div>
+
+          <div class="emotion-bars" id="emotionBars"></div>
+        </div>
+      </div>
+
+      <!-- Right: Manual selector + About -->
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Manual Mood</span>
+          </div>
+          <div class="mood-selector">
+            <p>SELECT YOUR MOOD — OR LET THE CAM DETECT</p>
+            <div class="mood-chips" id="moodChips">
+              <button class="chip" onclick="setMood('happy')"     style="--mood-color:#ffd93d">😄 Happy</button>
+              <button class="chip" onclick="setMood('sad')"       style="--mood-color:#4fc3f7">😢 Sad</button>
+              <button class="chip" onclick="setMood('angry')"     style="--mood-color:#ff3c3c">😠 Angry</button>
+              <button class="chip" onclick="setMood('surprised')" style="--mood-color:#ce93d8">😲 Surprised</button>
+              <button class="chip" onclick="setMood('neutral')"   style="--mood-color:#80cbc4">😐 Neutral</button>
+              <button class="chip" onclick="setMood('fearful')"   style="--mood-color:#a5d6a7">😨 Fearful</button>
+              <button class="chip" onclick="setMood('disgusted')" style="--mood-color:#bcaaa4">🤢 Disgusted</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="flex:1;">
+          <div class="card-header"><span class="card-title">How It Works</span></div>
+          <div style="padding:16px 20px;font-size:0.82rem;line-height:1.7;color:var(--muted);">
+            <p style="margin-bottom:8px;">🎭 <strong style="color:var(--text)">Real-time emotion detection</strong> uses your webcam + face-api.js to classify your facial expression every 1.5 seconds.</p>
+            <p style="margin-bottom:8px;">🎵 <strong style="color:var(--text)">Mood-matched music</strong> is automatically selected from curated YouTube playlists matching your detected emotion.</p>
+            <p>🔄 <strong style="color:var(--text)">Auto-switches</strong> when your mood changes. The ambient lighting and color theme shift in real time.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom: Player -->
+      <div class="card player-section">
+        <div class="card-header">
+          <span class="card-title">Music Player</span>
+          <span id="moodTag" style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:2px;color:var(--muted)">NO MOOD SET</span>
+        </div>
+        <div class="player-inner">
+          <div class="now-playing-label">SUGGESTED TRACKS</div>
+          <div class="track-list" id="trackList">
+            <div class="empty-state" style="grid-column:1/-1">
+              <div class="empty-icon">🎵</div>
+              Set a mood to load tracks
+            </div>
+          </div>
+          <div class="yt-embed-wrap" id="ytWrap">
+            <iframe id="yt-frame" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+          </div>
+        </div>
+        <div class="visualizer" id="visualizer"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
